@@ -1,0 +1,24 @@
+1. What was your test setup?
+
+I tested on a GitHub Codespaces container (x86-64, ran with -march=haswell).
+I'm not sure of the exact CPU model since it's a cloud/virtualized environment and not a physical desktop or laptop. 
+I ran the test 3 times to check for consistency before recording the results.
+
+
+2. What were your results: how much faster is each #2 implementation?
+
+polynomial2 (Horner's method, 3 multiplications) was about 44% faster than polynomial1 (naive method, 5 multiplications).
+poly1: ~569 ms, poly2: ~319 ms
+is_odd2 (bitwise AND) was about 39% faster than is_odd1 (idiv).
+is_odd1: ~905 ms, is_odd2: ~556 ms
+mul2 (shift + add) was only about 3% faster than mul1 (mul instruction), basically the same. The "conventional wisdom" that multiply is much slower than shift/add did not hold here since modern multiply hardware is fast enough that it barely mattered.
+mul1: ~283 ms, mul2: ~273 ms
+
+
+3. How did the C implementations (#3) compare to the fast (#2) algorithm
+   after the optimizer processed them?
+
+polynomial3 (~353 ms) was about 10% slower than my assembly polynomial2 (~319 ms), even though both were compiled with -O3. 
+is_odd3 (~546 ms) was almost identical to is_odd2 (~556 ms), within 2%.
+GCC recognized n % 2 and compiled it to the same bitwise-AND trick I wrote, instead of emitting an idiv instruction.
+mul3 (~278 ms) was almost identical to mul2 (~273 ms), within 2%. 
