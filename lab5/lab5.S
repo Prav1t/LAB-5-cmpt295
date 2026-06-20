@@ -10,33 +10,33 @@
 
 .global fibonacci
 fibonacci:
-    cmpq    $1, %rdi            #compare n to 1
-    jg      .fib_recurse        #if n > 1, do the recursive case
-    movq    %rdi, %rax          #base case: return n unchanged
+    cmpq    $1, %rdi   #compare n to 1
+    jg      .fib_recurse  #if n > 1, do the recursive case
+    movq    %rdi, %rax   #base case: return n unchanged
     ret
 
 .fib_recurse:
     
-    pushq   %rbx                 #save caller's %rbx 
+    pushq   %rbx #save caller's %rbx 
                                
-    pushq   %rdi                 #save n on the stack
+    pushq   %rdi   #save n on the stack
 
     
     movq    %rdi, %rax
-    decq    %rax                 #rax = n - 1
-    movq    %rax, %rdi           #set up arg
-    call    fibonacci            #call fibonacci(n-1)
+    decq    %rax  #rax = n - 1
+    movq    %rax, %rdi  #set up arg
+    call    fibonacci   #call fibonacci(n-1)
     movq    %rax, %rbx           
 
     
-    popq    %rdi                 #restore original n
-    subq    $2, %rdi             #arg = n - 2
-    call    fibonacci            #call fibonacci(n-2)
+    popq    %rdi  #restore original n
+    subq    $2, %rdi  #arg = n - 2
+    call    fibonacci  #call fibonacci(n-2)
 
     
-    addq    %rbx, %rax           #rax = fib(n-2) + fib(n-1)
+    addq    %rbx, %rax  #rax = fib(n-2) + fib(n-1)
 
-    popq    %rbx                 #restore caller's %rbx
+    popq    %rbx #restore caller's %rbx
     ret
 
 
